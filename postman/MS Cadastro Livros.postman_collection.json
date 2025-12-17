@@ -1,0 +1,426 @@
+{
+	"info": {
+		"_postman_id": "fdf3087a-3659-46e0-a0ea-d365d32bef1e",
+		"name": "MS Cadastro Livros",
+		"description": "Collection para testar os endpoints da API de Cadastro de Livros",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "1027151"
+	},
+	"item": [
+		{
+			"name": "Livros",
+			"item": [
+				{
+					"name": "Listar Todos os Livros",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/livros",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"livros"
+							]
+						},
+						"description": "Retorna a lista de todos os livros cadastrados"
+					},
+					"response": []
+				},
+				{
+					"name": "Buscar Livro por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/livros/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"livros",
+								"1"
+							]
+						},
+						"description": "Busca um livro específico pelo ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Criar Novo Livro",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"titulo\": \"Quando os gigantes andavam sobre a terra\",\n  \"editora\": \"Mick Wall\",\n  \"edicao\": 1,\n  \"anoPublicacao\": \"1998\",\n  \"valor\": 349.90,\n  \"autores\": [\n    {\n      \"id\": 8\n    }\n  ],\n  \"assuntos\": [\n    {\n      \"id\": 8\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/livros",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"livros"
+							]
+						},
+						"description": "Cria um novo livro"
+					},
+					"response": []
+				},
+				{
+					"name": "Atualizar Livro Parcialmente",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"titulo\": \"Clean Code - Edição Atualizada\",\n  \"valor\": 199.90\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/livros/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"livros",
+								"1"
+							]
+						},
+						"description": "Atualiza parcialmente um livro existente"
+					},
+					"response": []
+				},
+				{
+					"name": "Deletar Livro",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/livros/5",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"livros",
+								"5"
+							]
+						},
+						"description": "Deleta um livro pelo ID"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints para gerenciar livros"
+		},
+		{
+			"name": "Autores",
+			"item": [
+				{
+					"name": "Listar Todos os Autores",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/autores",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"autores"
+							]
+						},
+						"description": "Retorna a lista de todos os autores cadastrados"
+					},
+					"response": []
+				},
+				{
+					"name": "Buscar Autor por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/autores/8",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"autores",
+								"8"
+							]
+						},
+						"description": "Busca um autor específico pelo ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Criar Novo Autor",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nome\": \"James T. Kirk\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/autores",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"autores"
+							]
+						},
+						"description": "Cria um novo autor"
+					},
+					"response": []
+				},
+				{
+					"name": "Atualizar Autor Parcialmente",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nome\": \"Robert Cecil Martin\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/autores/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"autores",
+								""
+							]
+						},
+						"description": "Atualiza parcialmente um autor existente"
+					},
+					"response": []
+				},
+				{
+					"name": "Deletar Autor",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/autores/9",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"autores",
+								"9"
+							]
+						},
+						"description": "Deleta um autor pelo ID"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints para gerenciar autores"
+		},
+		{
+			"name": "Assuntos",
+			"item": [
+				{
+					"name": "Listar Todos os Assuntos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/assuntos",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"assuntos"
+							]
+						},
+						"description": "Retorna a lista de todos os assuntos cadastrados"
+					},
+					"response": []
+				},
+				{
+					"name": "Buscar Assunto por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/assuntos/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"assuntos",
+								"1"
+							]
+						},
+						"description": "Busca um assunto específico pelo ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Criar Novo Assunto",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"descricao\": \"Musica\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/assuntos",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"assuntos"
+							]
+						},
+						"description": "Cria um novo assunto"
+					},
+					"response": []
+				},
+				{
+					"name": "Atualizar Assunto Parcialmente",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"descricao\": \"Engenharia Software\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/assuntos/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"assuntos",
+								"1"
+							]
+						},
+						"description": "Atualiza parcialmente um assunto existente"
+					},
+					"response": []
+				},
+				{
+					"name": "Deletar Assunto",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/assuntos/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"assuntos",
+								"1"
+							]
+						},
+						"description": "Deleta um assunto pelo ID"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints para gerenciar assuntos"
+		},
+		{
+			"name": "Report",
+			"item": [
+				{
+					"name": "Report-PDF",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/reports/pdf",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"reports",
+								"pdf"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Report",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/reports",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"reports"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}
