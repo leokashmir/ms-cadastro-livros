@@ -32,6 +32,12 @@ public class AssuntoController {
 
     }
 
+    @GetMapping("/search")
+    public ResponseEntity<List<AssuntoDTO>> findByDescricao(@RequestParam String descricao) {
+        List<AssuntoDTO> assuntos = assuntoService.findByDescricao(descricao);
+        return ResponseEntity.ok(assuntos);
+    }
+
     @PostMapping
     public ResponseEntity<AssuntoDTO> create(@Valid @RequestBody AssuntoDTO assunto) {
         AssuntoDTO assuntoCreated = assuntoService.create(assunto);

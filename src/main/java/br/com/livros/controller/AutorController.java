@@ -31,6 +31,12 @@ public class AutorController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    @GetMapping("/search")
+    public ResponseEntity<List<AutorDTO>> findByNome(@RequestParam String nome) {
+        List<AutorDTO> autores = autorService.findByNome(nome);
+        return ResponseEntity.ok(autores);
+    }
+
     @PostMapping
     public ResponseEntity<AutorDTO> create(@Valid @RequestBody AutorDTO autor) {
         AutorDTO autorCreated = autorService.create(autor);

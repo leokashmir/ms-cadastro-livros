@@ -20,13 +20,13 @@ public class VwReport {
     @Column(name = "id")
     private Integer livroId;
 
-    @Column(name = "titulo_livro")
+    @Column(name = "titulo_livro", columnDefinition = "TEXT")
     private String tituloLivro;
 
-    @Column(name = "nomes_autores")
+    @Column(name = "nomes_autores", columnDefinition = "TEXT")
     private String nomesAutores;
 
-    @Column(name = "descricoes_assuntos")
+    @Column(name = "descricoes_assuntos", columnDefinition = "TEXT")
     private String descricoesAssuntos;
 
     @Column(name = "valor_livro")

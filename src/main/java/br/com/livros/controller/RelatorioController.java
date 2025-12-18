@@ -11,15 +11,26 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/reports")
+@RequestMapping("/api/relatorios")
 @RequiredArgsConstructor
-public class ReportController {
+public class RelatorioController {
 
     private final ReportService reportService;
 
     @GetMapping
     public ResponseEntity<List<ReportDTO>> getReport() {
         List<ReportDTO> report = reportService.getReport();
+        return ResponseEntity.ok(report);
+    }
+
+    @GetMapping("/filter")
+    public ResponseEntity<List<ReportDTO>> getReportWithFilters(
+            @RequestParam(required = false) String titulo,
+            @RequestParam(required = false) String autor,
+            @RequestParam(required = false) String assunto,
+            @RequestParam(required = false) Double valorMin,
+            @RequestParam(required = false) Double valorMax) {
+        List<ReportDTO> report = reportService.getReportWithFilters(titulo, autor, assunto, valorMin, valorMax);
         return ResponseEntity.ok(report);
     }
 
@@ -33,8 +44,12 @@ public class ReportController {
     }
 
     @GetMapping("/pdf")
-    public ResponseEntity<byte[]> getReportPdf() {
-        byte[] pdfBytes = reportService.generateReportPdf();
+    public ResponseEntity<byte[]> getReportPdf( @RequestParam(required = false) String titulo,
+                                                @RequestParam(required = false) String autor,
+                                                @RequestParam(required = false) String assunto,
+                                                @RequestParam(required = false) Double valorMin,
+                                                @RequestParam(required = false) Double valorMax) {
+        byte[] pdfBytes = reportService.generateReportPdf(titulo, autor, assunto, valorMin, valorMax);
 
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_PDF);

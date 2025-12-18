@@ -65,4 +65,12 @@ public class AutorService {
         return autorRepository.existsById(id);
     }
 
+    @Transactional(readOnly = true)
+    public List<AutorDTO> findByNome(String nome) {
+        return autorRepository.findByNomeContaining(nome)
+                .stream()
+                .map(autorMapper::toDto)
+                .toList();
+    }
+
 }

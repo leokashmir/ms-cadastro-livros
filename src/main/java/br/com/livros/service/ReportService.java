@@ -15,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.io.ByteArrayOutputStream;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -43,8 +44,24 @@ public class ReportService {
     }
 
     @Transactional(readOnly = true)
-    public byte[] generateReportPdf() {
-        List<ReportDTO> reports = getReport();
+    public List<ReportDTO> getReportWithFilters(String titulo, String autor, String assunto, Double valorMin, Double valorMax) {
+        List<VwReport> reports = vwReportRepository.findByFiltros(titulo, autor, assunto, valorMin, valorMax);
+
+        return reports.stream()
+                .map(vwReportMapper::toDto)
+                .collect(Collectors.toList());
+    }
+
+    @Transactional(readOnly = true)
+    public byte[] generateReportPdf(String titulo, String autor, String assunto, Double valorMin, Double valorMax) {
+
+        List<ReportDTO> reports;
+        if(titulo == null && autor == null && assunto == null && valorMin == null && valorMax == null) {
+            reports = getReport();
+        }else{
+            reports = getReportWithFilters(titulo, autor, assunto, valorMin, valorMax);
+        }
+
 
         try (ByteArrayOutputStream baos = new ByteArrayOutputStream()) {
             Document document = new Document(PageSize.A4.rotate());

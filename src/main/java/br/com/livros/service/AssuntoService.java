@@ -66,5 +66,12 @@ public class AssuntoService {
         return assuntoRepository.existsById(id);
     }
 
+    @Transactional(readOnly = true)
+    public List<AssuntoDTO> findByDescricao(String descricao) {
+        return assuntoRepository.findByDescricaoContaining(descricao)
+                .stream()
+                .map(assuntoMapper::toDto)
+                .toList();
+    }
 
 }
